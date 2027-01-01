@@ -355,40 +355,59 @@ function fillSlip(r){
 function fillStick(r){$('tip').setAttribute('fill',r.color[2]);const s=[...'第'+kanji(r.num)+'番'],NS='http://www.w3.org/2000/svg',st=Math.min(23,118/s.length);
   $('sn').replaceChildren(...s.map((c,i)=>{const t=document.createElementNS(NS,'text');t.setAttribute('x',-2);t.setAttribute('y',34+i*st);t.textContent=c;return t}))}
 
-/* ---------- 音。木の筒、棒、鈴をその場で作る ---------- */
+/* ---------- 音。太鼓とほら貝をその場で作る ---------- */
 let ac=null,mute=store.get('mute',false)===true,out=null,nb=null;
 function wake(){if(mute)return;try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.8;out.connect(ac.destination);nb=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ac.state!=='running')ac.resume().catch(()=>{})}catch{ac=null}}
-function wood(t,f,v,d=.045){const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;b.type='bandpass';b.frequency.value=f;b.Q.value=5;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(b).connect(g).connect(out);s.start(t,Math.random()*.1,d+.02)}
-function tone(t,f,v,d){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0003,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)}
-function soundDraw(){if(mute||!ac)return;const t=ac.currentTime+.03;for(let i=0;i<8;i++)for(let j=0;j<7;j++)wood(t+.38+i*.15+Math.random()*.085,1100+Math.random()*1900,.55+Math.random()*.6);wood(t+1.720,900,1.6,.09);wood(t+1.740,1900,1,.05)}
-function soundBell(){if(mute||!ac)return;const t=ac.currentTime+.01;for(const [d,v] of[[0,1],[.13,.7],[.27,.85]])for(const f of[2093,2637,3136,4186,5274,6271])tone(t+d+Math.random()*.03,f*(.994+Math.random()*.012),.05*v,.5+Math.random()*.9)}
+/* 太鼓の一打。f 高さ、v 強さ、d 余韻。小さなスピーカーでも聞こえるように、倍音と打った瞬間の音を足す */
+const SAT=Float32Array.from({length:1025},(_,i)=>Math.tanh((i/512-1)*3));
+function taiko(t,f,v,d){const s=ac.createWaveShaper(),m=ac.createGain();s.curve=SAT;m.gain.value=v;s.connect(m).connect(out);
+  for(const [r,a,q] of[[1,.36,1],[1.59,.28,.85],[2.3,.42,.75],[3.16,.4,.6],[4.2,.26,.42]]){const o=ac.createOscillator(),g=ac.createGain(),e=t+d*q;o.frequency.setValueAtTime(f*r*1.8,t);o.frequency.exponentialRampToValueAtTime(f*r,t+.055);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.003);g.gain.exponentialRampToValueAtTime(.0006,e);o.connect(g).connect(s);o.start(t);o.stop(e+.02)}
+  const n=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();n.buffer=nb;b.type='bandpass';b.frequency.value=f*7;b.Q.value=.7;g.gain.setValueAtTime(1.1,t);g.gain.exponentialRampToValueAtTime(.0008,t+.04);n.connect(b).connect(g).connect(s);n.start(t,0,.06)}
+/* どん・ど・こ、どん・ど・こ、どん。[拍, 高さ, 強さ, 余韻, 次の打までの跳ね上がり] */
+const T0=.367,BEAT=.147,HITS=[[0,92,.8,.55,-58],[2,108,.6,.28,-36],[3,142,.5,.2,-40],[4,92,.8,.55,-58],[6,108,.6,.28,-36],[7,142,.5,.2,-40],[8,86,.9,.85,0]];
+function soundDraw(){if(mute||!ac)return;const t=ac.currentTime;for(const [b,f,v,d] of HITS)taiko(t+T0+b*BEAT,f,v,d)}
+/* ほら貝「ブオーン」。低く入って(ブ)、音と口がひらき(オー)、こもって消える(ン)。山にこだまするような響きつき */
+let hall=null;
+function soundConch(wait=0){if(mute||!ac)return;const t=ac.currentTime+.01+wait,L=2.2,mix=ac.createGain(),lp=ac.createBiquadFilter(),f1=ac.createBiquadFilter(),f2=ac.createBiquadFilter(),env=ac.createGain(),s=ac.createWaveShaper();
+  const pitch=o=>{const f=o.frequency;f.setValueAtTime(118,t);f.exponentialRampToValueAtTime(150,t+.12);f.exponentialRampToValueAtTime(228,t+.34);f.setValueAtTime(228,t+1.25);f.exponentialRampToValueAtTime(236,t+1.6);f.exponentialRampToValueAtTime(204,t+L)};
+  const vib=ac.createOscillator(),vg=ac.createGain();vib.frequency.value=5.2;vg.gain.setValueAtTime(0,t);vg.gain.setValueAtTime(0,t+.5);vg.gain.linearRampToValueAtTime(2.6,t+1.1);vib.connect(vg);vib.start(t);vib.stop(t+L);
+  for(const [type,cent,v] of[['sawtooth',0,.66],['sawtooth',7,.1],['triangle',0,.3]]){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.detune.value=cent;pitch(o);vg.connect(o.frequency);g.gain.value=v;o.connect(g).connect(mix);o.start(t);o.stop(t+L)}
+  const flut=ac.createOscillator(),fg=ac.createGain();flut.frequency.value=31;fg.gain.setValueAtTime(.32,t);fg.gain.exponentialRampToValueAtTime(.02,t+.4);flut.connect(fg).connect(mix.gain);flut.start(t);flut.stop(t+L); // 吹きはじめの唇のふるえ
+  const n=ac.createBufferSource(),nf=ac.createBiquadFilter(),ng=ac.createGain();n.buffer=nb;n.loop=true;nf.type='bandpass';nf.frequency.value=900;nf.Q.value=.8;ng.gain.setValueAtTime(.16,t);ng.gain.exponentialRampToValueAtTime(.035,t+.3);n.connect(nf).connect(ng).connect(mix);n.start(t);n.stop(t+L);
+  lp.type='lowpass';lp.Q.value=1.2;lp.frequency.setValueAtTime(260,t);lp.frequency.exponentialRampToValueAtTime(520,t+.13);lp.frequency.exponentialRampToValueAtTime(1900,t+.42);lp.frequency.setValueAtTime(1900,t+1.15);lp.frequency.exponentialRampToValueAtTime(380,t+L);
+  f1.type=f2.type='peaking';f1.frequency.value=480;f1.gain.value=8;f1.Q.value=1.4;f2.frequency.value=880;f2.gain.value=5;f2.Q.value=2;
+  env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(.62,t+.05);env.gain.linearRampToValueAtTime(.5,t+.14);env.gain.linearRampToValueAtTime(1,t+.42);env.gain.setValueAtTime(1,t+1.3);env.gain.linearRampToValueAtTime(.5,t+1.75);env.gain.linearRampToValueAtTime(0,t+L);
+  if(!hall||hall.sampleRate!==ac.sampleRate){const N=Math.round(ac.sampleRate*1.5);hall=ac.createBuffer(1,N,ac.sampleRate);const d=hall.getChannelData(0);let y=0;for(let i=0;i<N;i++){y+=(Math.random()*2-1-y)*.3;d[i]=y*Math.pow(1-i/N,2.6)*Math.min(1,i/900)}}
+  const cv=ac.createConvolver(),wet=ac.createGain(),dry=ac.createGain();cv.buffer=hall;wet.gain.value=.34;dry.gain.value=.72;s.curve=SAT;
+  mix.connect(lp).connect(f1).connect(f2).connect(env);const pre=ac.createGain();pre.gain.value=.3;env.connect(pre).connect(s);s.connect(dry).connect(out);s.connect(cv).connect(wet).connect(out)}
 function hushAll(){if(ac&&out){const g=out;g.gain.setTargetAtTime(0,ac.currentTime,.015);setTimeout(()=>g.disconnect(),120);out=ac.createGain();out.gain.value=.8;out.connect(ac.destination)}}
 
 /* ---------- 筒を振る → 棒が出る → 棒の先の色が広がる → 紙がひらく（3.2秒） ---------- */
-const calm=matchMedia('(prefers-reduced-motion:reduce)');let anims=[],timer=0,now=null;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');let anims=[],timer=0,now=null,blown=false; // blown：ほら貝をもう吹いたか
 const play=(e,k,o)=>{const a=e.animate(k,{fill:'both',...o});anims.push(a);return a};
 function ground(c){$('bg').style.background=c;document.documentElement.style.background=c;document.querySelector('meta[name=theme-color]').content=c}
 function open(){const s=$('slip');s.hidden=false;const f=[$('f1'),$('f2'),$('f3')];
   f.forEach((e,i)=>play(e,[{transform:'rotateX(-92deg)',filter:'brightness(.72)'},{transform:'rotateX(0)',filter:'brightness(1)'}],{delay:290+i*165,duration:230,easing:'cubic-bezier(.2,.7,.3,1)'}))}
 function draw(){
-  if(B.dataset.s==='draw')return;wake();now=pick();fillStick(now);$('slip').hidden=true;scrollTo(0,0);B.dataset.s='draw';
+  if(B.dataset.s==='draw')return;wake();hushAll();blown=false;now=pick();fillStick(now);$('slip').hidden=true;scrollTo(0,0);B.dataset.s='draw';
   if(calm.matches){finish();return}
-  const u=parseFloat(getComputedStyle($('rig')).width)/166,T=(x,y,r)=>`translate(${x*u}px,${y*u}px) rotate(${r}deg)`,end=T(0,-34,164),k=[{transform:T(0,0,0),offset:0,easing:'cubic-bezier(.4,0,.3,1)'},{transform:T(0,-40,158),offset:.15}];
-  for(let i=0;i<8;i++)k.push({transform:T(i%2?-7:7,i%2?-16:-52,i%2?169:153),offset:.15+(i+1)*.06});
-  k.push({transform:end,offset:.69,easing:'ease-out'},{transform:end,offset:1});
+  const u=parseFloat(getComputedStyle($('rig')).width)/166,T=(x,y,r)=>`translate(${x*u}px,${y*u}px) rotate(${r}deg)`,end=T(0,-34,164),at=b=>(T0+b*BEAT)/2.45,k=[{transform:T(0,0,0),offset:0,easing:'cubic-bezier(.4,0,.3,1)'}];
+  HITS.forEach(([b,,,,up],i)=>{if(!up)return;const n=HITS[i+1][0],x=i%2?-7:7; // 打つ拍で下がり、あいだで跳ねる
+    k.push({transform:T(x,-12,i%2?169:153),offset:at(b),easing:'ease-out'},{transform:T(0,up,161),offset:at((b+n)/2),easing:'ease-in'})});
+  k.push({transform:T(0,-8,166),offset:at(8),easing:'ease-out'},{transform:end,offset:at(8.8)},{transform:end,offset:1});
   play($('rig'),k,{duration:2450});
-  play($('stick'),[{transform:'translateY(-186px)'},{transform:'translateY(6px)',offset:.7},{transform:'translateY(0)'}],{delay:1660,duration:300,easing:'cubic-bezier(.3,.8,.4,1)'});
+  play($('stick'),[{transform:'translateY(-186px)'},{transform:'translateY(6px)',offset:.7},{transform:'translateY(0)'}],{delay:1480,duration:280,easing:'cubic-bezier(.3,.8,.4,1)'});
   soundDraw();timer=setTimeout(flood,2350)}
 function flood(){const b=$('tip').getBoundingClientRect(),f=$('flood'),x=b.x+b.width/2,y=b.y+b.height/2+80,R=Math.hypot(Math.max(x,innerWidth-x),innerHeight+160),u=b.width/26;
   fillSlip(now);f.style.background=now.color[2];f.style.visibility='visible';
   play(f,[{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${R}px at ${x}px ${y}px)`}],{duration:520,easing:'cubic-bezier(.5,0,.5,1)'});
   play($('stage'),[{transform:'none',opacity:1},{transform:`translateY(${-innerHeight*.5}px)`,opacity:0}],{delay:30,duration:260,easing:'ease-in'});
-  soundBell();open();timer=setTimeout(finish,850)}
-function finish(skip){clearTimeout(timer);if(skip){hushAll();soundBell()}if(!now)return;if(skip||calm.matches)fillSlip(now);ground(now.color[2]);$('flood').style.visibility='hidden';$('slip').hidden=false;B.dataset.s='slip';anims.forEach(a=>a.cancel());anims=[];$('go').textContent='もう一度引く';$('slip').focus({preventScroll:true})}
+  blown=true;soundConch(.12);open();timer=setTimeout(finish,850)}
+function finish(skip){clearTimeout(timer);if(!now)return;if(!blown&&(skip||calm.matches)){hushAll();soundConch()}if(skip||calm.matches)fillSlip(now);ground(now.color[2]);$('flood').style.visibility='hidden';$('slip').hidden=false;B.dataset.s='slip';anims.forEach(a=>a.cancel());anims=[];$('go').textContent='もう一度引く';$('slip').focus({preventScroll:true})}
 $('tube').onclick=e=>{e.stopPropagation();B.dataset.s==='draw'?finish(true):draw()};$('go').onclick=e=>{e.stopPropagation();draw()};
 addEventListener('click',()=>{if(B.dataset.s==='draw')finish(true)});
 const showMute=()=>$('snd').setAttribute('aria-pressed',String(!mute));showMute();
-$('snd').onclick=e=>{e.stopPropagation();mute=!mute;store.set('mute',mute);showMute();if(mute)hushAll();else{wake();if(ac)soundBell()}};
+$('snd').onclick=e=>{e.stopPropagation();mute=!mute;store.set('mute',mute);showMute();if(mute)hushAll();else{wake();if(ac)taiko(ac.currentTime+.05,92,.8,.55)}};
 </script>
 </body>
 </html>
