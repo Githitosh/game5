@@ -366,18 +366,16 @@ function taiko(t,f,v,d){const s=ac.createWaveShaper(),m=ac.createGain();s.curve=
 /* どん・ど・こ、どん・ど・こ、どん。[拍, 高さ, 強さ, 余韻, 次の打までの跳ね上がり] */
 const T0=.367,BEAT=.147,HITS=[[0,92,.8,.55,-58],[2,108,.6,.28,-36],[3,142,.5,.2,-40],[4,92,.8,.55,-58],[6,108,.6,.28,-36],[7,142,.5,.2,-40],[8,86,.9,.85,0]];
 function soundDraw(){if(mute||!ac)return;const t=ac.currentTime;for(const [b,f,v,d] of HITS)taiko(t+T0+b*BEAT,f,v,d)}
-/* おみくじが出るときの、大きな一打 */
-function soundOpen(wait=0){if(mute||!ac)return;taiko(ac.currentTime+.01+wait,80,1,1.3)}
 function hushAll(){if(ac&&out){const g=out;g.gain.setTargetAtTime(0,ac.currentTime,.015);setTimeout(()=>g.disconnect(),120);out=ac.createGain();out.gain.value=.8;out.connect(ac.destination)}}
 
 /* ---------- 筒を振る → 棒が出る → 棒の先の色が広がる → 紙がひらく（3.2秒） ---------- */
-const calm=matchMedia('(prefers-reduced-motion:reduce)');let anims=[],timer=0,now=null,struck=false; // struck：最後の一打をもう鳴らしたか
+const calm=matchMedia('(prefers-reduced-motion:reduce)');let anims=[],timer=0,now=null;
 const play=(e,k,o)=>{const a=e.animate(k,{fill:'both',...o});anims.push(a);return a};
 function ground(c){$('bg').style.background=c;document.documentElement.style.background=c;document.querySelector('meta[name=theme-color]').content=c}
 function open(){const s=$('slip');s.hidden=false;const f=[$('f1'),$('f2'),$('f3')];
   f.forEach((e,i)=>play(e,[{transform:'rotateX(-92deg)',filter:'brightness(.72)'},{transform:'rotateX(0)',filter:'brightness(1)'}],{delay:290+i*165,duration:230,easing:'cubic-bezier(.2,.7,.3,1)'}))}
 function draw(){
-  if(B.dataset.s==='draw')return;wake();hushAll();struck=false;now=pick();fillStick(now);$('slip').hidden=true;scrollTo(0,0);B.dataset.s='draw';
+  if(B.dataset.s==='draw')return;wake();hushAll();now=pick();fillStick(now);$('slip').hidden=true;scrollTo(0,0);B.dataset.s='draw';
   if(calm.matches){finish();return}
   const u=parseFloat(getComputedStyle($('rig')).width)/166,T=(x,y,r)=>`translate(${x*u}px,${y*u}px) rotate(${r}deg)`,end=T(0,-34,164),at=b=>(T0+b*BEAT)/2.45,k=[{transform:T(0,0,0),offset:0,easing:'cubic-bezier(.4,0,.3,1)'}];
   HITS.forEach(([b,,,,up],i)=>{if(!up)return;const n=HITS[i+1][0],x=i%2?-7:7; // 打つ拍で下がり、あいだで跳ねる
@@ -390,8 +388,8 @@ function flood(){const b=$('tip').getBoundingClientRect(),f=$('flood'),x=b.x+b.w
   fillSlip(now);f.style.background=now.color[2];f.style.visibility='visible';
   play(f,[{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${R}px at ${x}px ${y}px)`}],{duration:520,easing:'cubic-bezier(.5,0,.5,1)'});
   play($('stage'),[{transform:'none',opacity:1},{transform:`translateY(${-innerHeight*.5}px)`,opacity:0}],{delay:30,duration:260,easing:'ease-in'});
-  struck=true;soundOpen(.3);open();timer=setTimeout(finish,850)}
-function finish(skip){clearTimeout(timer);if(!now)return;if(!struck&&(skip||calm.matches)){hushAll();soundOpen()}if(skip||calm.matches)fillSlip(now);ground(now.color[2]);$('flood').style.visibility='hidden';$('slip').hidden=false;B.dataset.s='slip';anims.forEach(a=>a.cancel());anims=[];$('go').textContent='もう一度引く';$('slip').focus({preventScroll:true})}
+  open();timer=setTimeout(finish,850)}
+function finish(skip){clearTimeout(timer);if(!now)return;if(skip)hushAll();if(skip||calm.matches)fillSlip(now);ground(now.color[2]);$('flood').style.visibility='hidden';$('slip').hidden=false;B.dataset.s='slip';anims.forEach(a=>a.cancel());anims=[];$('go').textContent='もう一度引く';$('slip').focus({preventScroll:true})}
 $('tube').onclick=e=>{e.stopPropagation();B.dataset.s==='draw'?finish(true):draw()};$('go').onclick=e=>{e.stopPropagation();draw()};
 addEventListener('click',()=>{if(B.dataset.s==='draw')finish(true)});
 const showMute=()=>$('snd').setAttribute('aria-pressed',String(!mute));showMute();
