@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>おみくじ</title>
-<meta name="description" content="引くたびに文章が変わるおみくじ。ラッキーカラー、ラッキーナンバー、ラッキーラーメン、ラッキーステーションがつきます。">
+<meta name="description" content="引くたびに文章が変わるおみくじ。ラッキーカラー、ラッキーナンバー、ラッキーアニマル、ラッキーラーメン、ラッキーステーションがつきます。">
 <meta name="theme-color" content="#d2331c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18,7 +18,7 @@
 /* --u は画面に合わせて伸び縮みする 1 目盛り（幅 390 の画面で 1px） */
 :root{--h:100vh;--ink:#1b1512;--red:#c9261a;--min:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;--gt:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif;--num:"Times New Roman",Times,"Liberation Serif",serif}
 @supports(height:100svh){:root{--h:100svh}}
-body{--w:min(100vw,450px);--u:max(var(--w)/390*.87,min(var(--w)/390,var(--h)/752))}
+body{--w:min(100vw,450px);--u:max(var(--w)/390*.87,min(var(--w)/390,var(--h)/768))}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html{background:#d2331c;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -59,18 +59,19 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .w{display:inline-block}#msg .w,.it .w{display:block}
 .it p{height:calc(var(--u)*118);font:600 calc(var(--u)*14.5)/calc(var(--u)*20.5) var(--min)}
 
-#lucky{display:grid;grid-template-columns:1fr 1fr;padding:calc(var(--u)*9) calc(var(--u)*8) calc(var(--u)*6)}
-#lucky h2{font:700 calc(var(--u)*12)/calc(var(--u)*16) var(--gt);color:var(--red)}
+#lucky{display:grid;grid-template-columns:123fr 82fr 124fr;padding:calc(var(--u)*8) calc(var(--u)*8) calc(var(--u)*6)}
+#lucky h2{font:700 calc(var(--u)*12)/calc(var(--u)*16) var(--gt);color:var(--red);white-space:nowrap}
 #lucky p{font:500 calc(var(--u)*13)/calc(var(--u)*16.5) var(--gt);color:#3a2f29}
-.c{display:grid;grid-template-columns:calc(var(--u)*50) 1fr;column-gap:calc(var(--u)*9);align-content:start}
-.c p{grid-column:1/-1;margin-top:calc(var(--u)*4);min-height:calc(var(--u)*33);padding-right:calc(var(--u)*6)}
-#hole{grid-row:1/3;align-self:center;height:calc(var(--u)*50);border-radius:50%;background:var(--lucky);box-shadow:inset 0 calc(var(--u)*3) calc(var(--u)*6) rgba(20,8,4,.34),inset 0 0 0 1px rgba(20,8,4,.18)} /* 紙にあいた丸い窓から、背景の色が見える */
-#cn{font:700 calc(var(--u)*21)/calc(var(--u)*24) var(--min);white-space:nowrap}
-#cn small{display:block;font:500 calc(var(--u)*11)/calc(var(--u)*13) var(--gt);color:#5b4d45}
-.n{border-left:1px solid #e0b9b0;padding-left:calc(var(--u)*11)}
-.n #num{font:700 calc(var(--u)*50)/calc(var(--u)*50) var(--num);letter-spacing:-.02em}
-.n .hd{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;height:calc(var(--u)*50);padding-right:calc(var(--u)*6)}
-.n p{margin-top:calc(var(--u)*4);min-height:calc(var(--u)*33)}
+.c{display:flex;flex-direction:column;min-width:0;border-left:1px solid #e0b9b0;padding-left:calc(var(--u)*8)}
+.c:first-child{border-left:0;padding-left:0}
+.c>p{margin-top:auto;min-height:calc(var(--u)*33)}.c .w{white-space:nowrap}
+.v{display:flex;align-items:center;gap:calc(var(--u)*6);height:calc(var(--u)*51)}
+#hole{flex:none;width:calc(var(--u)*40);height:calc(var(--u)*40);border-radius:50%;background:var(--lucky);box-shadow:inset 0 calc(var(--u)*3) calc(var(--u)*6) rgba(20,8,4,.34),inset 0 0 0 1px rgba(20,8,4,.18)} /* 紙にあいた丸い窓から、背景の色が見える */
+#cn{font:700 calc(var(--u)*17.8)/calc(var(--u)*23) var(--min);white-space:nowrap}
+#cn small{display:block;font:500 calc(var(--u)*10.5)/calc(var(--u)*12) var(--gt);color:#5b4d45}
+#num{height:calc(var(--u)*35);font:700 calc(var(--u)*40)/calc(var(--u)*36) var(--num);letter-spacing:-.02em}
+#pet{flex:none;width:calc(var(--u)*53);height:calc(var(--u)*53);margin:0 calc(var(--u)*-3)}
+#an{font-weight:700;font-family:var(--min);line-height:1.2;white-space:nowrap}
 .r,.s{grid-column:1/-1;display:flex;align-items:center;gap:calc(var(--u)*11);border-top:1px solid #e0b9b0;margin-top:calc(var(--u)*5);padding-top:calc(var(--u)*5)}
 #bowl{flex:none;width:calc(var(--u)*110);height:calc(var(--u)*110);margin:0 0 0 calc(var(--u)*-3)}
 #rn{font:700 calc(var(--u)*19)/calc(var(--u)*24) var(--min);margin:calc(var(--u)*1) 0 calc(var(--u)*2);white-space:nowrap;letter-spacing:-.01em}
@@ -130,8 +131,9 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
     <section class="fold" id="f1"><div id="top"><p id="no"></p><svg id="dai" viewBox="-478 -473 956 1958" role="img" aria-label="大吉"><path d="M-106 -473C-106 -367 -104 -267 -110 -172H-468L-460 -144H-112C-132 86 -206 285 -478 460L-470 473C-96 336 8 134 40 -107C66 93 138 338 348 473C360 389 402 341 476 326L478 314C208 214 86 39 52 -144H442C456 -144 468 -149 472 -160C416 -207 322 -277 322 -277L240 -172H46C54 -253 54 -338 56 -426C80 -430 90 -439 94 -455ZM186 1132V1377H-178V1132ZM-332 1104V1485H-310C-246 1485 -178 1452 -178 1438V1405H186V1474H212C262 1474 338 1449 340 1442V1158C362 1153 374 1143 382 1135L242 1029L174 1104H-170L-332 1043ZM-82 535V719H-468L-460 747H-82V943H-418L-410 971H402C418 971 428 966 432 955C380 910 292 845 292 845L214 943H68V747H440C454 747 466 742 468 731C416 687 330 622 330 622L254 719H68V581C100 576 106 565 108 550Z"/></svg><div id="msg"></div></div></section>
     <section class="fold" id="f2"><div id="items"></div></section>
     <section class="fold" id="f3"><div id="lucky">
-      <div class="c"><span id="hole"></span><h2>ラッキーカラー</h2><div id="cn"></div><p id="cs"></p></div>
-      <div class="n"><div class="hd"><span id="num"></span><h2>ラッキー<br>ナンバー</h2></div><p id="ns"></p></div>
+      <div class="c"><h2>ラッキーカラー</h2><div class="v"><span id="hole"></span><div id="cn"></div></div><p id="cs"></p></div>
+      <div class="c"><h2>ラッキー<br>ナンバー</h2><span id="num"></span><p id="ns"></p></div>
+      <div class="c"><h2>ラッキーアニマル</h2><div class="v"><canvas id="pet" role="img"></canvas><div id="an"></div></div><p id="as"></p></div>
       <div class="r"><canvas id="bowl" role="img"></canvas><div><h2>ラッキーラーメン</h2><div id="rn"></div><p id="rd"></p><p id="rs"></p></div></div>
       <div class="s"><div id="sign"><span id="sk"></span><b id="sname"></b><i id="line"></i></div><div><h2>ラッキーステーション</h2><p id="sp"></p><p id="sl"></p><p id="ssay"></p></div></div>
     </div></section>
@@ -201,13 +203,12 @@ const COLORS=[['紅梅色','こうばいいろ','#f2a0a1'],['撫子色','なで�
 ['常磐色','ときわいろ','#007b43'],['翡翠色','ひすいいろ','#38b48b'],['青竹色','あおたけいろ','#7ebeab'],['浅葱色','あさぎいろ','#00a3af'],['水色','みずいろ','#bce2e8'],['空色','そらいろ','#a0d8ef'],
 ['露草色','つゆくさいろ','#38a1db'],['瑠璃色','るりいろ','#1e50a2'],['群青色','ぐんじょういろ','#4c6cb3'],['藍色','あいいろ','#165e83'],['紺色','こんいろ','#223a70'],['藤色','ふじいろ','#bbbcde'],
 ['菫色','すみれいろ','#7058a3'],['江戸紫','えどむらさき','#745399'],['京紫','きょうむらさき','#9d5b8b'],['小豆色','あずきいろ','#96514d'],['琥珀色','こはくいろ','#bf783a'],['白練','しろねり','#f3f3f2']];
-const COLOR_SAY=['身につけると、いい知らせが届く。','小物にひとつ取り入れて、福を呼ぶ。','町で見かけたら、いいことの合図。','ハンカチに選ぶと、運がふくらむ。','見つけるたびに、願いが近づく。','靴下に選ぶと、足取りが弾む。',
-'カバンに入れると、良縁がついてくる。','目に入るたび、元気がわいてくる。','ペンに選ぶと、名案が出る。','部屋に置くと、笑い声が増える。','贈り物に選ぶと、二人とも笑顔。','写真に撮ると、思い出が輝く。',
-'スマホの壁紙にすると、朗報が来る。','マグカップに選ぶと、話が弾む。','傘に選ぶと、雨の日も上機嫌。','この色を着た人と、気が合う。','今のあなたに、いちばん似合う。','お守りのように持つと、心強い。'];
+const COLOR_SAY=['身につけると、いい知らせが届く。','小物に取り入れて、福を呼ぶ。','町で見かけたら、いいことの合図。','ハンカチに選ぶと、運がふくらむ。','見つけるたびに、願いが近づく。','靴下に選ぶと、足取りが弾む。',
+'カバンに入れると、良縁がつく。','目に入るたび、元気がわく。','ペンに選ぶと、名案が出る。','部屋に置くと、笑い声が増える。','贈り物に選ぶと、二人とも笑顔。','写真に撮ると、思い出が輝く。',
+'壁紙にすると、朗報が来る。','カップに選ぶと、話が弾む。','傘に選ぶと、雨の日も上機嫌。','この色を着た人と、気が合う。','今のあなたに、いちばん似合う。','お守りにすると、心強い。'];
 const NUMBERS=Array.from({length:99},(_,i)=>i+1).filter(n=>![4,9,13,42,49].includes(n));
-const NUMBER_SAY=['見かけたら、いいことの合図。','番号札で会えたら、その日は満点。','この数だけ、うれしいことがある。','心の中で唱えると、力がわく。','レシートで見つけたら、にっこり。','棚や席にあれば、そこが特等席。',
-'このページに、いい言葉がある。','見つけた人から、福が広がる。','書きとめておくと、良縁を呼ぶ。','車の番号で見たら、願いが一歩近づく。','駅やバスで会えたら、いい旅になる。','合言葉にすると、仲間が増える。',
-'目に入った瞬間が、始めどき。','ロッカーで選ぶと、上機嫌。','だれかが口にしたら、朗報の前ぶれ。','背番号のつもりで、胸を張ろう。','目標の数にすると、楽しく届く。','得点で出たら、大きな拍手を。'];
+const NUMBER_SAY=['見かけたら|吉。','番号札なら|大吉。','唱えると|力がわく。','レシートで|にっこり。','席の番号で|特等席。','本のページ|に名言。','書きとめて|良縁。','車の番号で|朗報。','駅で見たら|いい旅。',
+'合言葉に|どうぞ。','目に入れば|始めどき。','ロッカーで|上機嫌。','耳にしたら|朗報。','背番号の|気分で。','目標の数に|どうぞ。','得点なら|大拍手。','この数だけ|福が来る。','数えると|福が増す。'];
 /* ラーメン：名前、説明、丼、汁、麺、具。具は [絵, x, y, 向き, 大きさ] で、丼の中心が 0,0、汁の半径が 118 */
 const RAMEN=[
 ['醤油ラーメン','澄んだスープに、なるとと海苔とメンマ。','red','shoyu','thin',[['nori',62,-72,.5],['menma',-62,-40,-.3],['chashu',-30,46,0],['naruto',46,34,0,1.05],['negi',6,-26]]],
@@ -252,6 +253,10 @@ const RAMEN_SAY=['ひと口目で、いい案がひらめく。','すする音�
 'いただきますで、運が満タンになる。','お昼に食べると、午後が絶好調。','夜に食べると、いい夢が見られる。','食べ終わるころ、いい知らせが届く。','湯気の向こうに、良縁あり。','ふうふうするたび、心がほどける。'];
 const HOT_SAY=2; // RAMEN_SAY の最後の2つは、熱いラーメンのときだけ
 const STATION_SAY=['ホームの風が福を運ぶ。','途中下車して大吉。','降り立てば、いい予感。','駅名を言うと運が開く。','地図で探すと縁が深まる。','次の旅は、この駅から。','駅名標と写真で大吉。','待ち時間もいい時間。','窓から見えたら吉。','名前を覚えて開運。','行き方を調べて吉。','会いたい人と行くと吉。','ベンチでひと息、大吉。','発車の合図が福の音。','歩けば名物に出会う。','朝に着くと気持ちいい。','となりの駅にも福あり。','この駅の名がお守りに。'];
+/* 動物。| は長い名前を2行に分ける所 */
+const ANIMALS=['ネコ','柴犬','ウサギ','キツネ','タヌキ','クマ','パンダ','レッサー|パンダ','コアラ','トラ','ライオン','ゾウ','キリン','ウマ','ウシ','ヒツジ','ブタ','サル','カピバラ','ハリ|ネズミ','リス','ハム|スター','シロクマ','アザラシ','ラッコ','ペンギン','フクロウ','ヒヨコ','ツル','カエル','カメ','イルカ','クジラ','ジンベエ|ザメ','ライチョウ','シマ|エナガ'];
+const ANIMAL_SAY=['会えたら、願いが近づく。','写真を見て、にっこり。','小物に選ぶと、大当たり。','夢に出たら、大吉。','絵に描くと、福が来る。','名前を呼ぶと、開運。','図鑑で見ると、名案。','ぬいぐるみに、福宿る。','今日は、あなたの味方。','まねして歩くと、吉。','のんびりの、よい手本。',
+'そばで、見守っている。','シールを貼ると、吉。','目が合えば、良縁。','折り紙で折ると、幸運。','そっと、背中を押す。','話題にすると、笑顔。','これからの、よい相棒。'];
 /* ---------- ラーメンの絵。真上から見た丼を、その場で描く ---------- */
 const Bowl=(()=>{
 const TAU=Math.PI*2,rng=s=>()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296};
@@ -357,6 +362,65 @@ function draw(cv,row){const g=cv.getContext('2d'),W=cv.width;K=W/320;g.setTransf
   g.save();el(g,0,0,118);g.clip();tops.filter(under).forEach(([n,x,y,r=0,s=1])=>at(g,x,y,r,s,()=>T[n](g)));g.restore();
   tops.filter(t=>!under(t)).forEach(([n,x,y,r=0,s=1])=>at(g,x,y,r,s,()=>T[n](g)))}
 return{draw,T,SOUP,BOWL,NOODLE}})();
+/* ---------- 動物の絵。中心 0,0、半径およそ 46 ---------- */
+const Animal=(()=>{let g;const TAU=Math.PI*2,INK='#2a1d18';
+const mix=(c,t,a)=>{const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),x=p(c),y=p(t);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*a).toString(16).padStart(2,'0')).join('')};
+const E=(x,y,rx,ry,c,r=0)=>{g.beginPath();g.ellipse(x,y,rx,ry,r,0,TAU);g.fillStyle=c;g.fill()},C=(x,y,r,c)=>E(x,y,r,r,c);
+/* ふくらみのある形 */
+const B=(x,y,rx,ry,c,r=0)=>{g.save();g.translate(x,y);g.rotate(r);g.beginPath();g.ellipse(0,0,rx,ry,0,0,TAU);const q=g.createRadialGradient(-rx*.3,-ry*.45,rx*.1,0,0,Math.max(rx,ry)*1.05);q.addColorStop(0,mix(c,'#ffffff',.3));q.addColorStop(.55,c);q.addColorStop(1,mix(c,'#3a1a08',.2));g.fillStyle=q;g.fill();g.restore()};
+const F=(c,...p)=>{g.beginPath();p.forEach((a,i)=>a.length===2?(i?g.lineTo(...a):g.moveTo(...a)):a.length===4?g.quadraticCurveTo(...a):g.bezierCurveTo(...a));g.closePath();g.fillStyle=c;g.fill()};
+const L=(w,c,...p)=>{g.beginPath();p.forEach((a,i)=>a.length===2?(i?g.lineTo(...a):g.moveTo(...a)):a.length===4?g.quadraticCurveTo(...a):g.bezierCurveTo(...a));g.lineWidth=w;g.strokeStyle=c;g.stroke()};
+const two=f=>{for(const s of[-1,1]){g.save();g.scale(s,1);f(s);g.restore()}};
+const clip=(f,d)=>{g.save();g.beginPath();f();g.clip();d();g.restore()},inE=(x,y,rx,ry,d)=>clip(()=>g.ellipse(x,y,rx,ry,0,0,TAU),d);
+const eyes=(x,y,r=4.4)=>two(s=>{E(x,y,r,r*1.12,INK);C(x-s*r*.32,y-r*.4,r*.34,'#fff')});
+const mouth=(y,w=6,c=INK)=>{two(()=>L(1.9,c,[0,y],[w*.5,y+5,w,y+1.500]))},nose=(y,w=5,c=INK)=>{F(c,[-w,y-w*.45],[0,y-w*.9,w,y-w*.45],[w*.7,y+w*.45,0,y+w*.62],[-w*.7,y+w*.45,-w,y-w*.45]);E(-w*.25,y-w*.3,w*.3,w*.16,'rgba(255,255,255,.55)')};
+const blush=(x,y,c='rgba(240,110,100,.38)')=>two(()=>E(x,y,6,4,c));
+const whisk=(y,c='rgba(60,40,30,.55)')=>two(()=>{for(const d of[-3,2,7])L(1.1,c,[22,y+d*.5],[40,y+d*1.300])});
+const tri=(c,i,x=26,y=-26,h=23,t=.18)=>two(()=>{g.save();g.translate(x,y);g.rotate(t);F(c,[-15,10],[-7,-h,0,-h],[8,-h,15,12]);F(i,[-8,9],[-4,-h*.62,0,-h*.62],[5,-h*.6,9,10]);g.restore()});
+const rnd_=(c,i,x=29,y=-27,r=13)=>two(()=>{B(x,y,r,r,c);C(x,y+1,r*.58,i)});
+const side=(c,i,x=39,y=-16,rx=15,ry=8,t=.35)=>two(()=>{B(x,y,rx,ry,c,t);E(x+1,y+1,rx*.62,ry*.5,i,t)});
+const A={
+ネコ(){B(0,5,41,35,'#fbf6ee');g.save();g.beginPath();g.rect(-60,-60,60,60);g.clip();tri('#e39a45','#f6c6b0');g.restore();g.save();g.beginPath();g.rect(0,-60,60,60);g.clip();tri('#4a3c38','#c89890');g.restore();inE(0,5,41,35,()=>{E(-28,-18,24,24,'#e39a45');E(30,-20,22,22,'#4a3c38')});eyes(16,3,5);nose(13,3.800,'#e8808a');mouth(15);whisk(14);blush(26,15)},
+柴犬(){tri('#cf8a3e','#f4d9b4',27,-25,22,.22);B(0,5,42,36,'#dd9a4c');inE(0,5,42,36,()=>{two(()=>{E(26,24,24,20,'#fdf3e2')});E(0,24,18,20,'#fdf3e2');two(()=>E(14,-12,6,3.800,'#fdf3e2',.3))});eyes(16,2,4.600);nose(13,5.500);mouth(16,7);blush(28,14)},
+ウサギ(){two(()=>{B(15,-31,8.500,20,'#fbf7f4',.14);E(15.500,-30,4.200,14,'#f6b9bb',.14)});B(0,10,37,32,'#fffaf6');eyes(16,7,4.800);nose(16,3.400,'#ec8f98');mouth(18,5);blush(26,18)},
+キツネ(){tri('#e0782c','#4a2a20',28,-24,26,.24);F('#e8822f',[-44,-4],[-40,-34,0,-32],[40,-34,44,-4],[34,20,0,42],[-34,20,-44,-4]);F('#fff6ea',[-43,2],[-20,2,-3,20],[0,22,3,20],[20,2,43,2],[30,24,0,42],[-30,24,-43,2]);two(s=>{L(3.400,INK,[11,4],[17,-3,23,3])});nose(31,5);blush(27,14)},
+タヌキ(){rnd_('#6b5142','#3c2a22',28,-25,12);B(0,6,43,35,'#b08c68');inE(0,6,43,35,()=>{E(0,30,26,22,'#f3e3c8');two(()=>{E(20,7,15,11,'#4a372e',.5);E(38,18,10,9,'#e8d4b4')});E(0,-20,9,16,'#d2b288')});eyes(17,5,4.400);nose(17,5);mouth(20,6)},
+クマ(){rnd_('#8a5a34','#c99768',29,-25,13);B(0,5,42,36,'#9a663c');B(0,18,19,15,'#ecd0a4');eyes(17,1);nose(12,6);mouth(16,7);blush(29,14)},
+パンダ(){two(()=>B(29,-25,13,13,'#2c2624'));B(0,5,42,36,'#fdfbf8');two(()=>E(17,3,10,13,'#2c2624',.5));two(s=>{C(16,3,4.600,'#fff');C(16,3.400,3.600,INK);C(16-s*1.200,2,1.300,'#fff')});nose(15,5);mouth(18,6)},
+レッサーパンダ(){two(()=>{B(30,-24,13,14,'#fbf1e4',.3);E(31,-23,6.500,8,'#5a2c1c',.3)});B(0,5,43,35,'#c4602c');inE(0,5,43,35,()=>{two(()=>{E(17,-10,8,4.500,'#fdf3e6',-.3);E(33,15,13,9,'#fdf3e6',-.4);L(7,'#8a3a1c',[19,10],[24,26,20,40])});E(0,23,16,15,'#fdf3e6')});eyes(17,2);nose(15,5);mouth(18,6)},
+コアラ(){two(()=>{B(36,-14,17,18,'#a3a9b2');E(37,-12,10,11,'#f3e6e6')});B(0,6,35,35,'#aeb5bd');E(0,31,14,8,'#dfe3e6');eyes(17,2);B(0,13,8,13,'#3a3434');E(-2,6,2.500,4,'rgba(255,255,255,.4)');mouth(27,6);blush(25,17)},
+トラ(){rnd_('#eda03a','#fff0dc',29,-25,12);B(0,5,42,36,'#f2a83e');inE(0,5,42,36,()=>{E(0,27,24,17,'#fff6e8');two(()=>{E(17,-9,8,5,'#fff6e8',-.2);F(INK,[44,-2],[30,2],[44,5]);F(INK,[44,13],[29,13],[42,20]);F(INK,[16,-34],[13,-20],[22,-33])});F(INK,[-4,-36],[0,-15],[4,-36])});eyes(17,2);nose(14,5.500,'#d9676a');mouth(17,7);whisk(20)},
+ライオン(){for(let i=0;i<16;i++){const a=i/16*TAU;B(Math.cos(a)*34,3+Math.sin(a)*32,13,13,i%2?'#a85a1e':'#bd6a26')}rnd_('#e9ae52','#fbe0b0',23,-20,9);B(0,5,32,30,'#f2bd62');E(0,19,15,11,'#fff2da');eyes(13,2);nose(13,5,'#8a4a34');mouth(16,6);blush(22,13)},
+ゾウ(){two(()=>{B(35,-4,19,25,'#8fa3b4',-.15);E(35,-2,12,17,'#e6b9bd',-.15)});B(0,-3,29,31,'#a3b6c6');L(17,'#8298aa',[0,8],[0,28,2,32],[6,43,16,36]);L(14,'#a9bccb',[0,6],[0,28,2,31],[6,41,16,35]);for(const y of[17,23,29])L(1.300,'rgba(70,90,110,.45)',[-6,y],[0,y+2.500,6,y]);eyes(15,0);blush(20,10);two(()=>F('#fffdf4',[9,17],[13,26,18,27],[16,20,15,15]))},
+キリン(){two(()=>{L(4.500,'#c98a3c',[9,-26],[11,-42]);C(11,-43,4.600,'#6b3f22');B(28,-19,12,6.500,'#edb95a',.35)});B(0,-4,25,27,'#f6c869');inE(0,-4,25,27,()=>{for(const [x,y,r] of[[-16,-20,7],[15,-22,6.500],[1,-15,6],[-22,-3,5],[22,-2,5]])E(x,y,r,r*.82,'#b8702e')});B(0,24,22,17,'#fbe6bd');two(()=>E(7,20,2,2.800,'#8a5a34'));mouth(28,8);eyes(15,0,4.600);blush(19,12)},
+ウマ(){two(()=>{g.save();g.translate(17,-34);g.rotate(.2);F('#8f562e',[-7,10],[-6,-12,1,-13],[8,-8,7,11]);g.restore()});B(0,-6,25,30,'#a5683a');F('#3a241a',[-10,-38],[2,-46,10,-37],[14,-20,3,-8],[-2,-18,-7,-14],[-14,-24,-10,-38]);F('#fff6ea',[-4,-8],[0,-12,4,-8],[6,10,3,18],[-3,18],[-6,10,-4,-8]);B(0,26,21,16,'#d8a878');two(()=>E(8,23,2.500,3.400,'#5a3220'));mouth(31,7);eyes(18,-5,4.600)},
+ウシ(){two(()=>{F('#f0dfb4',[14,-28],[22,-46,30,-42],[27,-34,25,-24]);B(38,-14,13,7.500,'#3a302c',.3);E(38,-13,8,3.800,'#f0b4b0',.3)});B(0,0,33,33,'#fffdf8');inE(0,0,33,33,()=>{E(24,-14,19,22,'#3a302c');E(-32,8,11,13,'#3a302c')});B(0,23,25,16,'#f4bcb4');two(()=>E(10,20,2.700,3.500,'#a85a58'));mouth(27,8,'#8a4040');eyes(15,-2);C(13.400,-4,1.700,'#fff')},
+ヒツジ(){for(let i=0;i<14;i++){const a=i/14*TAU;B(Math.cos(a)*32,-1+Math.sin(a)*30,13,13,'#f8f1e4')}C(0,-2,30,'#f8f1e4');side('#e6c5a2','#f2b9a8',34,-2,13,6.500,.45);B(0,9,23,25,'#f0d4b4');for(const [x,y] of[[-13,-17],[0,-21],[13,-17]])B(x,y,11,10,'#fdf8ee');eyes(11,6);nose(19,3.800,'#c8766c');mouth(21,5);blush(17,15)},
+ブタ(){two(()=>{g.save();g.translate(25,-27);g.rotate(.5);F('#ee9ca6',[-12,10],[-6,-14,3,-15],[12,-6,12,11]);g.restore()});B(0,5,42,36,'#f8b9bf');B(0,14,16,12,'#f095a2');two(()=>E(6,14,2.700,4.200,'#a8505e'));eyes(21,0);L(1.900,'#a8505e',[-6,31],[0,35,6,31]);blush(31,15,'rgba(236,80,100,.35)')},
+サル(){two(()=>{B(39,2,9,11,'#c98a72');E(39,2,5,7,'#eeb39c')});B(0,2,39,38,'#a98a6a');F('#f2a890',[0,-14],[12,-24,25,-14],[34,2,25,16],[18,38,0,38],[-18,38,-25,16],[-34,2,-25,-14],[-12,-24,0,-14]);eyes(13,0);two(()=>E(3.500,13,1.500,2.200,'#8a4434'));L(2,'#8a4434',[-9,23],[0,30,9,23]);blush(21,13,'rgba(226,70,60,.35)')},
+カピバラ(){two(()=>{B(23,-27,8,8,'#8a6240');E(23,-26,4.500,4.500,'#5a3c26')});B(0,5,35,37,'#b28455');B(0,18,27,22,'#a07448');E(0,9,12,8,'#5f4430');two(()=>E(5,9,2.200,2.800,'#2a1d18'));L(2,'#4a3020',[0,17],[0,26]);L(2,'#4a3020',[-9,29],[0,23,9,29]);two(()=>L(3,INK,[16,-7],[21,-3.500,26,-7]))},
+ハリネズミ(){for(let k=0;k<2;k++)for(let i=0;i<22;i++){const a=Math.PI*(.93+i/21*1.140),r=k?37:45;F(k?'#8a6444':'#6a4a32',[Math.cos(a-.09)*27,10+Math.sin(a-.09)*27],[Math.cos(a)*r,8+Math.sin(a)*r],[Math.cos(a+.09)*27,10+Math.sin(a+.09)*27])}two(()=>{B(25,-7,7,7,'#e2b98c')});B(0,15,32,26,'#f6dfbe');eyes(14,10);nose(20,4.800);mouth(23,5);blush(23,20)},
+リス(){B(28,-6,16,32,'#b8703a',.3);E(30,-10,8,22,'#e6b07a',.3);two(()=>{g.save();g.translate(17,-26);g.rotate(.12);F('#a35c2c',[-7,9],[-3,-15,1,-15],[6,-7,8,10]);g.restore()});B(-3,8,33,31,'#c9803f');inE(-3,8,33,31,()=>{E(-3,27,23,17,'#fdf0dc')});g.save();g.translate(-3,0);eyes(14,5,4.800);nose(15,3.800);mouth(18,5);blush(23,17);g.restore();B(-3,37,9,8,'#a8672e');E(-3,31.500,9.500,4,'#6a4222')},
+ハムスター(){rnd_('#eab878','#f6c3b4',27,-23,11);B(0,7,43,34,'#f3c88c');inE(0,7,43,34,()=>{two(()=>E(27,22,24,18,'#fffaf0'));E(0,24,17,24,'#fffaf0')});eyes(17,3,5);nose(12,3.200,'#e8848a');mouth(14,5);blush(30,15)},
+シロクマ(){rnd_('#eef3f5','#c9d6dc',28,-25,11.500);B(0,5,41,36,'#fbfdfd');B(0,18,18,14,'#eaf0f2');eyes(16,1);nose(12,6.200);mouth(16,7);blush(28,13,'rgba(240,130,120,.28)')},
+アザラシ(){B(0,16,46,27,'#dfe7ec');B(0,1,33,32,'#f4f8fa');eyes(14,0,6);two(()=>E(7,13,8,6.500,'#ffffff'));nose(9,4.200);mouth(12,5);two(()=>{for(const y of[12,15])C(8,y,.9,'#8a949a');for(const d of[-2,3])L(1,'rgba(90,100,108,.6)',[14,13+d],[27,12+d*2])});two(()=>{B(37,32,11,6,'#cfd9df',-.4)})},
+ラッコ(){two(()=>B(30,-16,7,7,'#6b4a34'));B(0,3,38,34,'#8a6446');inE(0,3,38,34,()=>{E(0,12,31,28,'#eddac0')});eyes(15,1);B(0,12,7,5.500,'#3a2a24');two(()=>{E(8,19,9,6.500,'#f8ecd8');for(const d of[-2,3])L(1,'rgba(90,70,50,.6)',[15,18+d],[31,17+d*2])});mouth(17,5);two(()=>B(13,38,8,7,'#7a563c'));F('#f2b8a0',[-11,38],[-9,28,0,29],[9,28,11,38],[0,46,-11,38]);for(const x of[-5,0,5])L(1.200,'#c87c64',[0,43],[x,31])},
+ペンギン(){two(()=>B(33,14,8,21,'#26344a',-.3));two(()=>E(13,44,10,4.500,'#f29a2e'));B(0,3,33,42,'#2c3c56');inE(0,3,33,42,()=>{two(()=>E(11,-10,14,15,'#fdfdfb'));E(0,20,25,30,'#fdfdfb')});eyes(12,-9);F('#f5a52e',[-7,-3],[0,-7,7,-3],[3,5,0,5],[-3,5,-7,-3]);blush(20,0)},
+フクロウ(){two(()=>F('#7a5636',[14,-28],[24,-45],[32,-22]));B(0,4,38,41,'#96693f');inE(0,4,38,41,()=>{E(0,30,25,24,'#f0dcb6');for(let r=0;r<3;r++)for(let i=-2;i<3;i++)L(2.200,'#a8794a',[i*10-3+(r%2)*5,22+r*8],[i*10+(r%2)*5,26+r*8],[i*10+3+(r%2)*5,22+r*8])});two(()=>{C(14,-9,16,'#f6e6c6');C(14,-9,9.500,'#f4b62e')});two(s=>{C(14,-9,6.200,INK);C(14-s*2,-11.500,2,'#fff')});F('#e28a24',[-5,0],[0,-4,5,0],[2,9,0,10],[-2,9,-5,0])},
+ヒヨコ(){L(3.400,'#f2b21e',[0,-30],[-3,-42,-8,-43]);L(3.400,'#f2b21e',[1,-30],[3,-43,8,-42]);B(0,6,39,37,'#ffd84c');two(()=>B(37,13,9,14,'#f6c22e',-.4));eyes(15,0,4.600);F('#f0882a',[-7,7],[0,2,7,7],[2,14,0,14],[-2,14,-7,7]);blush(25,11);two(()=>L(3,'#f0882a',[11,42],[11,47]))},
+ツル(){B(6,20,33,19,'#fdfdfc',-.12);F('#2a2624',[22,18],[44,12,46,28],[38,40,20,34]);L(10,'#2a2624',[-18,14],[-32,2,-22,-14],[-16,-22,-17,-26]);L(7,'#fdfdfc',[-15,12],[-26,2,-17,-12]);B(-16,-30,10.500,10,'#fdfdfc');E(-16,-37,7.500,4.200,'#d8342a');F('#b9a24a',[-25,-32],[-45,-27],[-25,-26]);C(-19,-31,2,INK);E(-11,-24,6,4.500,'#2a2624',.6);L(2.600,'#4a4440',[4,37],[4,47]);L(2.600,'#4a4440',[13,37],[13,47])},
+カエル(){two(()=>{B(20,-22,14,14,'#6cb63c')});B(0,8,44,31,'#7cc648');inE(0,8,44,31,()=>E(0,34,34,19,'#eaf6c8'));two(s=>{C(20,-23,9.500,'#fff');C(20,-22,6,INK);C(20-s*2,-24.500,2,'#fff')});L(2.600,'#2f6a24',[-25,12],[0,29,25,12]);two(()=>C(4,5,1.500,'#3f7a2a'));blush(32,13)},
+カメ(){B(-37,20,9,6,'#8cc06a',.5);two(()=>B(21,33,9,8,'#8cc06a'));B(34,6,14,13,'#9ccc78');g.save();g.beginPath();g.ellipse(-5,26,35,42,0,Math.PI,TAU);g.closePath();g.clip();B(-5,16,36,42,'#3f8a4e');for(const [x,y] of[[-5,0],[-26,12],[16,12],[-15,24],[6,24]])F('#6fb46a',[x-8,y],[x-4,y-8],[x+4,y-8],[x+8,y],[x+4,y+8],[x-4,y+8]);g.restore();L(5,'#d8c070',[-40,27],[-5,31,30,27]);C(37,3,2.600,INK);C(36.200,2,.9,'#fff');L(1.800,'#3f7a3a',[36,12],[41,14,45,9]);E(32,11,3.500,2.200,'rgba(240,110,100,.45)')},
+イルカ(){F('#4f8fc4',[-44,-20],[-34,-20,-29,-8],[-36,2,-46,4],[-41,-8,-44,-20]);F('#4f8fc4',[-4,-22],[-2,-40,-16,-42],[-22,-28,-22,-14]);F('#62a3d6',[-34,-8],[-10,-34,18,-20],[32,-14,36,-2],[46,2,45,7],[38,11,30,10],[10,30,-14,12],[-28,4,-34,-8]);F('#eef7fc',[36,8],[30,10],[10,30,-14,12],[8,16,20,6],[30,6,36,8]);F('#4585ba',[2,14],[2,34,-12,36],[-12,24,-10,12]);C(22,-4,3,INK);C(21.200,-5,1,'#fff');L(1.800,'#3a719e',[28,6],[35,7,41,4]);E(19,4,4,2.500,'rgba(240,110,100,.4)')},
+クジラ(){two(()=>L(3.600,'#7cc4e8',[-14,-24],[-14,-38,-4,-41],[2,-42,3,-36]));F('#3f6f9e',[24,4],[38,0,38,-16],[30,-18,28,-28],[38,-28,42,-20],[46,-28,48,-26],[50,-12,42,-8],[44,16,24,26]);B(-9,10,37,30,'#4a7fb2');inE(-9,10,37,30,()=>{E(-16,36,38,20,'#eef5fa');for(let i=0;i<7;i++)L(1.500,'rgba(80,120,160,.5)',[-38+i*9,22],[-36+i*9,42])});C(-27,8,3.400,INK);C(-28,7,1.100,'#fff');L(2,'#2c5478',[-42,16],[-32,23,-20,17]);E(-18,13,4,2.600,'rgba(240,110,100,.45)')},
+ジンベエザメ(){F('#3c5f80',[-46,-18],[-36,-10],[-33,0],[-40,10],[-46,16],[-42,0]);F('#3c5f80',[-10,-16],[-12,-32,-20,-34],[-24,-22,-22,-12]);F('#4a7398',[-36,0],[-14,-26,18,-22],[44,-18,45,2],[42,20,16,20],[-14,20,-36,0]);F('#eef3f5',[45,4],[41,20,16,20],[-8,20,-22,10],[10,12,45,4]);F('#3c5f80',[6,12],[4,30,-8,34],[-10,22,-8,13]);for(const [x,y] of[[-24,-1],[-15,-9],[-14,3],[-5,-14],[-4,-3],[-4,7],[6,-15],[7,-5],[7,5],[17,-15],[17,-6],[26,-13]])C(x,y,1.900,'#e8f2f8');C(33,-3,2.800,INK);C(32.300,-4,.9,'#fff');L(2.200,'#2c4a66',[36,5],[41,7,45,3])},
+ライチョウ(){B(-28,10,15,9,'#e9eef0',.5);F('#3a302c',[-34,2],[-47,6],[-44,18],[-32,16]);B(2,14,34,28,'#fbfcfc');B(13,-14,19,19,'#fdfefe');F('#e0392c',[9,-25],[16,-33,25,-25],[17,-23,9,-25]);C(19,-16,3.200,INK);C(18.200,-17,1.100,'#fff');F('#3a302c',[29,-16],[41,-11],[29,-8]);L(2.600,INK,[22,-15],[29,-13]);L(2,'#cdd6da',[-16,8],[-4,24,12,16]);two(()=>{B(9,42,8,5,'#eef2f3')});blush(0,0,'rgba(0,0,0,0)')},
+シマエナガ(){F('#2c2826',[24,18],[46,4],[49,11],[30,30]);B(0,6,39,37,'#fefefe');inE(0,6,39,37,()=>{E(36,10,16,24,'#8a6a5c',-.3);E(42,12,13,26,'#3a322f',-.3);E(-42,14,11,22,'#4a403c',.3)});eyes(11,-2,3.800);F('#3a302c',[-3.500,5],[0,2,3.500,5],[1.500,10,0,10],[-1.500,10,-3.500,5]);blush(20,7,'rgba(240,130,120,.3)');two(()=>L(2.200,'#4a403c',[7,42],[7,47]))}
+};
+function draw(cv,name){g=cv.getContext('2d');const k=cv.width/112;g.setTransform(k,0,0,k,cv.width/2,cv.width/2);g.clearRect(-60,-60,120,120);g.lineCap=g.lineJoin='round';
+  const t=document.createElement('canvas');t.width=t.height=cv.width;const main=g;g=t.getContext('2d');g.setTransform(k,0,0,k,cv.width/2,cv.width/2);g.lineCap=g.lineJoin='round';A[name.replace('|','')]();g=main;
+  g.save();g.shadowColor='rgba(50,24,10,.42)';g.shadowBlur=3.2*k;g.shadowOffsetY=1.3*k;g.drawImage(t,-56,-56,112,112);g.restore()}
+return{draw,A}})();
 /* ---------- ラッキーステーション。全国の駅（無人駅、路面電車の停留場、ケーブルカーの駅も）から1つ ----------
    駅名・路線：「国土数値情報（鉄道データ）」2025年度版（国土交通省、CC BY 4.0）を加工。くわしい出典は DATA-NOTICE.md
    形は「県:駅名|読み|路線番号;…」。路線番号のあとの + は、ほかの路線も通る駅 */
@@ -432,18 +496,19 @@ function pick(){
   const names=Object.keys(ITEMS),five=shuffle([...names.keys()]).slice(0,5).sort((a,b)=>a-b).map(i=>names[i]);
   const ramen=take('ramen',RAMEN);let say=take('rs',RAMEN_SAY);
   while(COLD.includes(ramen[0])&&RAMEN_SAY.indexOf(say)>=RAMEN_SAY.length-HOT_SAY)say=take('rs',RAMEN_SAY);
-  const r={st:station(),ss:take('ss',STATION_SAY),msg:[take('sky',SKY),take('coming',COMING),take('go',GO)],items:five.map(k=>[k,take('i:'+k,ITEMS[k])]),color:take('color',COLORS),cs:take('cs',COLOR_SAY),num:take('num',NUMBERS),ns:take('ns',NUMBER_SAY),ramen,rs:say};
+  const r={pet:take('pet',ANIMALS),ps:take('ps',ANIMAL_SAY),st:station(),ss:take('ss',STATION_SAY),msg:[take('sky',SKY),take('coming',COMING),take('go',GO)],items:five.map(k=>[k,take('i:'+k,ITEMS[k])]),color:take('color',COLORS),cs:take('cs',COLOR_SAY),num:take('num',NUMBERS),ns:take('ns',NUMBER_SAY),ramen,rs:say};
   store.set('bags',bags);return r}
 
 /* 読点と | の所で行を変える */
 const words=s=>s.split(/(?<=、)|\|/).map(x=>{const e=document.createElement('span');e.className='w';e.textContent=x;return e}),say=(i,s)=>$(i).replaceChildren(...words(s));
 const $=i=>document.getElementById(i),B=document.body,mk=(t,s)=>{const e=document.createElement(t);e.textContent=s;return e};
+function putPet(n){const l=n.split('|'),c=$('pet');$('an').style.fontSize=`calc(var(--u)*${Math.min(19,59/Math.max(...l.map(x=>x.length))).toFixed(2)})`;$('an').replaceChildren(...l.flatMap((x,i)=>i?[document.createElement('br'),x]:[x]));c.setAttribute('aria-label',l.join('')+'の絵');c.width=c.height=Math.min(300,Math.round(60*Math.max(2,devicePixelRatio||1)));Animal.draw(c,n)}
 function fillSlip(r){
   B.style.setProperty('--lucky',r.color[2]);
   $('no').textContent='第'+kanji(r.num)+'番';$('msg').replaceChildren(...r.msg.map(s=>{const e=mk('p','');e.append(...words(s));return e}));
   $('items').replaceChildren(...r.items.map(([k,s])=>{const d=mk('div','');d.className='it';const t=mk('p','');t.append(...words(s));d.append(mk('b',k),t);return d}));
   $('cn').replaceChildren(r.color[0],mk('small',r.color[1]));say('cs',r.cs);$('num').textContent=r.num;say('ns',r.ns);
-  $('rn').textContent=r.ramen[0];say('rd',r.ramen[1]);say('rs',r.rs);putSign(r.st);$('ssay').textContent=r.ss;
+  $('rn').textContent=r.ramen[0];say('rd',r.ramen[1]);say('rs',r.rs);putSign(r.st);putPet(r.pet);say('as',r.ps);$('ssay').textContent=r.ss;
   const cv=$('bowl');cv.setAttribute('aria-label',r.ramen[0]+'の絵');cv.width=cv.height=Math.min(600,Math.round(150*Math.max(2,devicePixelRatio||1)));Bowl.draw(cv,r.ramen)}
 function fillStick(r){$('tip').setAttribute('fill',r.color[2]);const s=[...'第'+kanji(r.num)+'番'],NS='http://www.w3.org/2000/svg',st=Math.min(23,118/s.length);
   $('sn').replaceChildren(...s.map((c,i)=>{const t=document.createElementNS(NS,'text');t.setAttribute('x',-2);t.setAttribute('y',34+i*st);t.textContent=c;return t}))}
@@ -496,11 +561,12 @@ function picture(){
   g.save();g.shadowColor='rgba(20,8,4,.32)';g.shadowBlur=70;g.shadowOffsetY=22;g.fillStyle='#fff';g.fillRect(ox,oy,s.width*k,s.height*k);g.restore();
   for(const id of['f2','f3']){const [x,y,w]=box($(id)),q=g.createLinearGradient(0,y,0,y+26);q.addColorStop(0,'rgba(60,40,30,.085)');q.addColorStop(1,'rgba(60,40,30,0)');g.fillStyle=q;g.fillRect(x,y,w,26)}
   {const [x,y,w,h]=box($('line'));g.fillStyle=now.color[2];g.fillRect(x,y,w,h)}
-  for(const e of $('slip').querySelectorAll('.fold>div,.it,.n,.r,.s,#sign,#line')){const c=getComputedStyle(e),[x,y,w,h]=box(e),b=d=>parseFloat(c['border'+d+'Width'])*k;
+  for(const e of $('slip').querySelectorAll('.fold>div,.it,.c,.r,.s,#sign,#line')){const c=getComputedStyle(e),[x,y,w,h]=box(e),b=d=>parseFloat(c['border'+d+'Width'])*k;
     for(const [d,f] of[['Top',t=>[x,y,w,t]],['Bottom',t=>[x,y+h-t,w,t]],['Left',t=>[x,y,t,h]],['Right',t=>[x+w-t,y,t,h]]]){const t=b(d);if(t>0){g.fillStyle=c['border'+d+'Color'];g.fillRect(...f(t))}}}
   {const [x,y,w]=box($('hole')),r=w/2,cx=x+r,cy=y+r;circle(cx,cy,r);g.fillStyle=now.color[2];g.fill();g.save();circle(cx,cy,r);g.clip();g.shadowColor='rgba(20,8,4,.5)';g.shadowBlur=18;g.shadowOffsetY=9;circle(cx,cy,r+6);g.lineWidth=12;g.strokeStyle='#000';g.stroke();g.restore()}
   {const d=$('dai'),v=d.viewBox.baseVal,[x,y,w,h]=box(d),q=Math.min(w/v.width,h/v.height);g.save();g.translate(x+w/2,y+h/2);g.scale(q,q);g.translate(-v.x-v.width/2,-v.y-v.height/2);g.fillStyle=getComputedStyle(d).fill;g.fill(new Path2D(d.querySelector('path').getAttribute('d')));g.restore()}
   {const [x,y,w]=box($('bowl')),c=document.createElement('canvas');c.width=c.height=Math.round(w);Bowl.draw(c,now.ramen);g.drawImage(c,x,y,w,w)}
+  {const [x,y,w]=box($('pet')),c=document.createElement('canvas');c.width=c.height=Math.round(w);Animal.draw(c,now.pet);g.drawImage(c,x,y,w,w)}
   const tw=document.createTreeWalker($('slip'),NodeFilter.SHOW_TEXT),R=document.createRange();let n;
   while(n=tw.nextNode()){const c=getComputedStyle(n.parentElement),fs=parseFloat(c.fontSize)*k,tate=c.writingMode.startsWith('vertical');g.font=`${c.fontWeight} ${fs}px ${c.fontFamily}`;g.fillStyle=c.color;g.textBaseline='alphabetic';
     for(let i=0;i<n.length;i++){const ch=n.data[i];if(!ch.trim())continue;R.setStart(n,i);R.setEnd(n,i+1);const r=[...R.getClientRects()].sort((a,b)=>b.width*b.height-a.width*a.height)[0];if(!r)continue;
@@ -512,7 +578,7 @@ function picture(){
 
 /* ---------- 画像の保存と投稿。端末の共有メニューと、X 公式の投稿リンク（Web Intent）だけを使う ---------- */
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let file=null,made=null,link='';
-const words4=r=>`おみくじを引いたら、大吉でした。\nラッキーカラー：${r.color[0]}\nラッキーナンバー：${r.num}\nラッキーラーメン：${r.ramen[0]}\nラッキーステーション：${r.st.name}（${r.st.pref}）`;
+const words4=r=>`おみくじを引いたら、大吉でした。\nラッキーカラー：${r.color[0]}\nラッキーナンバー：${r.num}\nラッキーアニマル：${r.pet.replace('|','')}\nラッキーラーメン：${r.ramen[0]}\nラッキーステーション：${r.st.name}（${r.st.pref}）`;
 const canSend=()=>{try{return !!(file&&navigator.canShare&&navigator.canShare({files:[file]}))}catch{return false}};
 function download(){const a=document.createElement('a');a.href=link;a.download=file.name;document.body.append(a);a.click();a.remove();const b=$('save');b.textContent='保存しました';setTimeout(()=>b.textContent='画像を保存',2200)}
 function send(data){navigator.share(data).catch(e=>{if(e.name!=='AbortError')download()})}
