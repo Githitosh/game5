@@ -490,9 +490,11 @@ const bags=(b=>b&&typeof b==='object'&&!Array.isArray(b)?b:{})(store.get('bags',
 function take(key,list){const n=list.length,b=bags[key]||{};let q=Array.isArray(b.q)?b.q.filter(i=>Number.isInteger(i)&&i>=0&&i<n):[];
   if(!q.length){q=shuffle([...Array(n).keys()]);if(n>1&&q[0]===b.last)q.push(q.shift())}
   const i=q.shift();bags[key]={q,last:i};return list[i]}
+/* k 個まとめて引く。同じものが重なったら、次の回にまわす */
+function takeSome(key,list,k){const got=[],wait=[];while(got.length<k){const v=take(key,list);(got.includes(v)?wait:got).push(v)}bags[key].q.unshift(...wait.map(v=>list.indexOf(v)));return got}
 const KAN='〇一二三四五六七八九',kanji=n=>n<10?KAN[n]:(n<20?'':KAN[n/10|0])+'十'+(n%10?KAN[n%10]:'');
 function pick(){
-  const names=Object.keys(ITEMS),love=names.indexOf('恋愛'),five=[love,...shuffle([...names.keys()].filter(i=>i!==love)).slice(0,4)].sort((a,b)=>a-b).map(i=>names[i]);
+  const names=Object.keys(ITEMS),hand=['恋愛',...takeSome('items',names.filter(k=>k!=='恋愛'),4)],five=names.filter(k=>hand.includes(k));
   const ramen=take('ramen',RAMEN);let say=take('rs',RAMEN_SAY);
   while(COLD.includes(ramen[0])&&RAMEN_SAY.indexOf(say)>=RAMEN_SAY.length-HOT_SAY)say=take('rs',RAMEN_SAY);
   const r={pet:take('pet',ANIMALS),ps:take('ps',ANIMAL_SAY),st:station(),ss:take('ss',STATION_SAY),msg:[take('sky',SKY),take('coming',COMING),take('go',GO)],items:five.map(k=>[k,take('i:'+k,ITEMS[k])]),color:take('color',COLORS),cs:take('cs',COLOR_SAY),num:take('num',NUMBERS),ns:take('ns',NUMBER_SAY),ramen,rs:say};
